@@ -18,6 +18,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
+import 'cepview_devices.dart';
 import 'locales/default_locales.dart';
 import 'utilities/screenshot.dart';
 import 'views/large.dart';
@@ -103,7 +104,12 @@ class DevicePreview extends StatefulWidget {
   final DevicePreviewStorage? storage;
 
   /// All the default available devices.
-  static final List<DeviceInfo> defaultDevices = Devices.all;
+  static final List<DeviceInfo> defaultDevices = [
+    ...{
+      for (final device in [...Devices.all, ...CepViewDevices.all])
+        device.identifier: device,
+    }.values,
+  ];
 
   /// All the default tools included in the menu : [DeviceSection], [SystemSection],
   /// [AccessibilitySection] and [SettingsSection].

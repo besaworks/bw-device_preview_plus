@@ -1,5 +1,7 @@
 export 'package:device_frame_plus/device_frame_plus.dart';
 
+export 'src/cepview_devices.dart';
+export 'src/cepview_phones.dart';
 export 'src/device_preview.dart';
 export 'src/locales/default_locales.dart';
 export 'src/locales/locales.dart';

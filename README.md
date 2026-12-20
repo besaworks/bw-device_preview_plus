@@ -1,3 +1,39 @@
+## CepView cihazları
+
+Bu fork, Device Preview Plus'ın mevcut cihazlarını korur ve [CepView](https://besaworks.github.io/cepview/) ile aynı mantıksal ekran boyutlarını kullanan 27 telefon ve 6 tableti varsayılan seçiciye dahil eder. iPhone 13 için paketin mevcut profili kullanılır.
+
+```yaml
+dependencies:
+  device_preview_plus:
+    git:
+      url: https://github.com/besaworks/bw-device_preview_plus.git
+      ref: main
+```
+
+Paket adı ve `package:device_preview_plus/device_preview_plus.dart` importu değişmez.
+`DevicePreview` içinde `devices` parametresini boş bırakırsan tüm profiller görünür.
+Sadece CepView modelleri için aşağıdaki örneği kullanabilirsin.
+
+```dart
+DevicePreview(
+  devices: CepViewDevices.all,
+  defaultDevice: CepViewPhones.iPhone17ProMax,
+  builder: (context) => const MyApp(),
+)
+```
+
+Telefonlar için `CepViewPhones.all`, tabletler için `CepViewDevices.tablets` kullanabilirsin.
+`Devices.all` alt paketin özgün listesidir. Birleşik listeye `DevicePreview.defaultDevices` ile erişebilirsin.
+
+- iPhone 13, 14, 15–17 serilerinin standart, Pro ve Pro Max modelleri, 16 Plus ve SE (2022)
+- Galaxy S24–S26 serilerinin standart, Ultra ve FE modelleri, A16, A56, Pixel 9, Pixel 10 Pro ve Redmi Note 14
+- iPad mini (A17 Pro), iPad Air 11″, iPad Pro 13″, Galaxy Tab A9, Pixel Tablet ve Galaxy Tab S10+
+
+Çerçeveler, güvenli alanlar ve piksel oranları yaklaşık değerlerdir. Galaxy S26 FE boyutu tahminidir.
+Bu profiller Flutter yerleşimini sınar. Gerçek işletim sistemini veya donanımı çalıştırmaz.
+
+---
+
 <p align="center">
   <img src="https://github.com/aloisdeniel/flutter_device_preview/raw/master/logo.png" alt="Device Preview for Flutter" />
 </p>

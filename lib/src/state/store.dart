@@ -84,7 +84,7 @@ class DevicePreviewStore extends ChangeNotifier {
             )
             .toString();
 
-        devices = devices ?? Devices.all;
+        devices ??= DevicePreview.defaultDevices;
         DevicePreviewData? data;
         try {
           data = await storage.load();

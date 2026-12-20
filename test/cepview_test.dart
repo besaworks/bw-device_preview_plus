@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const sizes = {
+  "iPhone 17e": Size(390, 844),
+  "iPhone 16e": Size(390, 844),
   "iPhone 17": Size(402, 874),
   "iPhone 17 Pro": Size(402, 874),
   "iPhone 17 Pro Max": Size(440, 956),
@@ -49,8 +51,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     addTearDown(store.dispose);
-    expect(CepViewDevices.all, hasLength(33));
-    expect(CepViewPhones.all, hasLength(27));
+    expect(CepViewDevices.all, hasLength(35));
+    expect(CepViewPhones.all, hasLength(29));
     expect(store.devices, containsAll(Devices.all));
     expect(
       store.devices.map((d) => d.identifier.toString()).toSet(),
@@ -101,6 +103,18 @@ void main() {
       }
     }
   });
+  test('16e and 17e have the notched screen and distinct saved selections', () {
+    for (final device in [CepViewPhones.iPhone16e, CepViewPhones.iPhone17e]) {
+      expect(device.screenPath, same(Devices.ios.iPhone13.screenPath));
+      expect(device.safeAreas, const EdgeInsets.only(top: 47, bottom: 34));
+      expect(device.pixelRatio, 3);
+      expect(
+        device.identifier.name,
+        device.name.toLowerCase().replaceAll(' ', '-'),
+      );
+    }
+  });
+
   test('Camera cutouts stay above the safe content', () {
     for (final d in [
       CepViewPhones.iPhone17ProMax,

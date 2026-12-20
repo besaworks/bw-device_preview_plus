@@ -1,6 +1,6 @@
 ## CepView cihazları
 
-Bu fork, Device Preview Plus'ın mevcut cihazlarını korur ve [CepView](https://besaworks.github.io/cepview/) ile aynı mantıksal ekran boyutlarını kullanan 27 telefon ve 6 tableti varsayılan seçiciye dahil eder. iPhone 13 için paketin mevcut profili kullanılır.
+Bu fork, Device Preview Plus'ın mevcut cihazlarını korur ve [CepView](https://besaworks.github.io/cepview/) ile aynı mantıksal ekran boyutlarını kullanan 29 telefon ve 6 tableti varsayılan seçiciye dahil eder. iPhone 13 için paketin mevcut profili kullanılır.
 
 ```yaml
 dependencies:
@@ -25,7 +25,7 @@ DevicePreview(
 Telefonlar için `CepViewPhones.all`, tabletler için `CepViewDevices.tablets` kullanabilirsin.
 `Devices.all` alt paketin özgün listesidir. Birleşik listeye `DevicePreview.defaultDevices` ile erişebilirsin.
 
-- iPhone 13, 14, 15–17 serilerinin standart, Pro ve Pro Max modelleri, 16 Plus ve SE (2022)
+- iPhone 13, 14, 15–17 serilerinin standart, Pro ve Pro Max modelleri, 16e, 17e, 16 Plus ve SE (2022)
 - Galaxy S24–S26 serilerinin standart, Ultra ve FE modelleri, A16, A56, Pixel 9, Pixel 10 Pro ve Redmi Note 14
 - iPad mini (A17 Pro), iPad Air 11″, iPad Pro 13″, Galaxy Tab A9, Pixel Tablet ve Galaxy Tab S10+
 

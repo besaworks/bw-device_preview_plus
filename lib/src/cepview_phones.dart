@@ -19,14 +19,19 @@ abstract final class CepViewPhones {
 
   // These models share their display shapes with existing device_frame_plus assets.
   static final iPhone13 = Devices.ios.iPhone13;
-  static final iPhone14 = iPhone13.copyWith(
-    identifier: const DeviceIdentifier(
+  static final iPhone14 = _notched('14');
+  static final iPhone16e = _notched('16e');
+  static final iPhone17e = _notched('17e');
+
+  static DeviceInfo _notched(String model) => iPhone13.copyWith(
+    identifier: DeviceIdentifier(
       TargetPlatform.iOS,
       DeviceType.phone,
-      'iphone-14',
+      'iphone-$model',
     ),
-    name: 'iPhone 14',
+    name: 'iPhone $model',
   );
+
   static final iPhoneSE2022 = Devices.ios.iPhoneSE.copyWith(
     identifier: const DeviceIdentifier(
       TargetPlatform.iOS,
@@ -80,9 +85,11 @@ abstract final class CepViewPhones {
     iPhone17,
     iPhone17Pro,
     iPhone17ProMax,
+    iPhone17e,
     iPhone16,
     iPhone16Pro,
     iPhone16ProMax,
+    iPhone16e,
     iPhone16Plus,
     iPhone15,
     iPhone15Pro,

@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import 'cepview_phones.dart';
 
-/// The 27 phones and six tablets from CepView, in logical pixels.
+/// The 29 phones and six tablets from CepView, in logical pixels.
 abstract final class CepViewDevices {
   static final iPadMini = _tablet(
     'ipad-mini-a17-pro',

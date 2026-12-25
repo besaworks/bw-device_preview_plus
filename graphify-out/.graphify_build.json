@@ -1,0 +1,1 @@
+{"excludes": ["CHANGELOG.md","LICENSE","*.png","*.ico","*.jpg","example/ios/**","example/macos/**","example/linux/**","example/windows/**","*.g.dart","*.freezed.dart"], "gitignore": true}

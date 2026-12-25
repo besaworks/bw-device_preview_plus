@@ -502,6 +502,11 @@ class DevicePreviewWidgetState extends State<DevicePreview> {
           (DevicePreviewStore store) => store.settings.backgroundTheme,
         );
 
+        final isLandscape = context.select(
+          (DevicePreviewStore store) =>
+              store.deviceInfo.isLandscape(store.data.orientation),
+        );
+
         final isToolbarVisible =
             widget.isToolbarVisible &&
             context.select(
@@ -541,9 +546,14 @@ class DevicePreviewWidgetState extends State<DevicePreview> {
                               ? ToolPanel.panelWidth - 10
                               : (64 + mediaQuery.padding.right))
                         : 0;
-                    final double bottomPanelOffset = isSmall
-                        ? mediaQuery.padding.bottom + 52
-                        : 0;
+                    // A landscape device is centered in the space that stays
+                    // visible above the open menu.
+                    final double bottomPanelOffset = !isSmall
+                        ? 0
+                        : _isToolPanelPopOverOpen && isLandscape
+                        ? constraints.maxHeight *
+                              DevicePreviewSmallLayout.menuHeightFactor
+                        : mediaQuery.padding.bottom + 52;
                     return Stack(
                       children: <Widget>[
                         if (isToolbarVisible && isSmall)
@@ -554,7 +564,6 @@ class DevicePreviewWidgetState extends State<DevicePreview> {
                             left: 0,
                             child: DevicePreviewSmallLayout(
                               slivers: widget.tools,
-                              maxMenuHeight: constraints.maxHeight * 0.5,
                               scaffoldKey: scaffoldKey,
                               onMenuVisibleChanged: (isVisible) => setState(() {
                                 _isToolPanelPopOverOpen = isVisible;
